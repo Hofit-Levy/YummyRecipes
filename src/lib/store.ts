@@ -12,12 +12,23 @@ import {
   normalizeAisle,
 } from "./types";
 
-const RECIPES_KEY = "yummy_recipes_v1";
-const SHOPPING_KEY = "yummy_shopping_v1";
+const RECIPES_KEY = "yummy_recipes_v2";
+const SHOPPING_KEY = "yummy_shopping_v2";
+
+function clearLegacySeeds(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem("yummy_recipes_v1");
+    window.localStorage.removeItem("yummy_shopping_v1");
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 function readLocal<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
   try {
+    clearLegacySeeds();
     const raw = window.localStorage.getItem(key);
     if (!raw) {
       window.localStorage.setItem(key, JSON.stringify(fallback));

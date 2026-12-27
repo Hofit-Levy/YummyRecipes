@@ -26,7 +26,7 @@ cp .env.local.example .env.local
 npm run dev
 ```
 
-Without Supabase keys configured, the app runs in **local preview mode** using `localStorage` pre-seeded with 4 sample Hebrew recipes so you can explore every screen immediately.
+Without Supabase keys configured, the app runs in **local preview mode** using an empty `localStorage` store so only recipes you add appear.
 
 ---
 
