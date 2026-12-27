@@ -1,9 +1,7 @@
 -- =============================================================================
--- YummyRecipes — Supabase PostgreSQL Schema (Single-User Private Edition)
--- Run this in Supabase Dashboard → SQL Editor
+-- YummyRecipes — Initial Migration (Single-User Private Edition)
 -- =============================================================================
 
--- Enable UUID generation
 create extension if not exists "pgcrypto";
 
 -- -----------------------------------------------------------------------------
@@ -28,7 +26,6 @@ create table if not exists public.recipes (
 create index if not exists idx_recipes_user_id on public.recipes (user_id);
 create index if not exists idx_recipes_tags on public.recipes using gin (tags);
 
--- Auto-update updated_at
 create or replace function public.handle_updated_at()
 returns trigger as $$
 begin
@@ -141,6 +138,17 @@ create policy "Users delete own recipe images" on storage.objects
   );
 
 -- -----------------------------------------------------------------------------
--- 7. Realtime for Shopping List (optional sync across phone & computer)
+-- 7. Realtime for Shopping List (idempotent)
 -- -----------------------------------------------------------------------------
-alter publication supabase_realtime add table public.shopping_list_items;
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'shopping_list_items'
+  ) then
+    alter publication supabase_realtime add table public.shopping_list_items;
+  end if;
+end $$;

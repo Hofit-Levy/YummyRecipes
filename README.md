@@ -33,7 +33,14 @@ Without Supabase keys configured, the app runs in **local preview mode** using a
 ## Connecting Supabase (Cloud Sync & Private Login)
 
 1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run the contents of [`supabase/schema.sql`](supabase/schema.sql).
+2. Apply the versioned migration in [`supabase/migrations/`](supabase/migrations/20261227214500_init_recipes.sql) using either:
+   - **Supabase GitHub integration** (auto-deploys migrations from `supabase/migrations/` when pushed to `main`), or
+   - **Supabase CLI**:
+     ```bash
+     npx supabase login
+     npx supabase link --project-ref YOUR_PROJECT_REF
+     npx supabase db push
+     ```
    - Creates `recipes`, `recipe_ingredients`, `recipe_steps`, and `shopping_list_items` with strict `user_id` Row Level Security
    - Creates the `recipe-images` storage bucket
    - Enables Realtime on `shopping_list_items`
