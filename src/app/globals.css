@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #faf7f2;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4efe6;
+  --color-border-warm: #e8e0d4;
+  --color-ink: #231f1d;
+  --color-ink-muted: #6f655d;
+  --color-brand: #c2593f;
+  --color-brand-hover: #a84730;
+  --color-brand-soft: #faeae5;
+  --color-olive: #566b46;
+  --color-olive-soft: #ebf0e6;
+  --font-sans: var(--font-heebo), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: #faf7f2;
+  color: #231f1d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-heebo), system-ui, -apple-system, sans-serif;
+  background-color: #faf7f2;
+  color: #231f1d;
+  overflow-x: hidden;
+}
+
+/* Smooth horizontal scrolling for tag chips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
